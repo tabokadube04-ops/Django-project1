@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <!-- Navbar section begins here -->
+    {% include 'test1/navbar.html' %}
+    <!--Navbar section ends here -->
+    <div class="container">
+        <h1 class=" alert alert-primary text-center mt-2 ">
+            Contact Us
+        </h1>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <h5 class="display-6">"In a restaurant you can provide community a place to rest, eat and laugh"</h5>
+            <h5>Email: abdc@gmail.com</h5>
+            <h5>Mobile: +263 773xxxxxx</h5>
+            <h5>Address: abc Street, Mpopoma, Bulawayo</h5>
+            <h5>Operating hours: 9:00 am - 11:30 pm </h5>
+        </div>
+        <div class="col-md-6">
+            <!-- map section begins -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2674.3634923747604!2d28.53709670916306!3d-20.14409177442326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1eb5534dcfa1a533%3A0xded6d51077ae7ad7!2sMeals%20on%20wheels%20byo!5e1!3m2!1sen!2sin!4v1782368519589!5m2!1sen!2sin"
+                width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <!-- map section ends -->
+        </div>
+        <h2 class="mt-2 text-center">Have Some Questions?</h2>
+
+        <div class="text-center">
+            {% if x %}
+            <h2 class="alert alert-success text-center">{{x}}</h2>
+            {% endif %}
+            <form method="post" action="">
+                {% csrf_token %}
+
+                <input type="text" placeholder="Enter Your Name" class="form-control" name="name"><br>
+
+                <input type="email" placeholder="Enter Your Email" class="form-control" name="email"><br>
+
+                <textarea placeholder="Enter Message" class="form-control" name="message" rows=" 4 "></textarea><br>
+
+                <button class="btn btn-primary " type="submit ">
+            Send Message
+        </button>
+            </form>
+        </div>
+    </div>
+    <!-- Footer section begins here -->
+    {% include 'test1/footer.html' %}
+    <!-- Footer section ends here -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js " integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI " crossorigin="anonymous "></script>
+</body>
+
+</html>
